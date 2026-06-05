@@ -1,0 +1,4 @@
+name = "nexus-admin"
+compatibility_date = "2026-05-29"
+pages_build_output_dir = "dist"
+

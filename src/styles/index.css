@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #f4efe2;
+  background: #09090b;
+  font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(212, 175, 55, 0.18), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(212, 175, 55, 0.14), transparent 28%),
+    #09090b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.panel {
+  @apply rounded-2xl border border-nexus-line/70 bg-nexus-panel/95 backdrop-blur-sm;
+}
+
+.gold-input {
+  @apply w-full rounded-xl border border-nexus-line bg-black/40 px-4 py-3 text-sm text-white outline-none transition focus:border-nexus-gold;
+}
+
+.gold-button {
+  @apply rounded-xl bg-nexus-gold px-4 py-3 font-semibold text-black transition hover:brightness-110;
+}
+
+.operator-shell {
+  background:
+    radial-gradient(circle at top left, rgba(226, 197, 127, 0.38), transparent 25%),
+    radial-gradient(circle at top right, rgba(255, 255, 255, 0.92), transparent 30%),
+    linear-gradient(180deg, #f7f2e6 0%, #f5efe2 38%, #efe7d6 100%);
+}
+
+.operator-main-panel {
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 26px 70px rgba(36, 28, 10, 0.09);
+}
+
+.operator-panel {
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 32px;
+  background: rgba(247, 242, 230, 0.82);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 26px 70px rgba(36, 28, 10, 0.08);
+}
+
+.operator-card {
+  border: 1px solid rgba(214, 211, 209, 0.9);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 16px 46px rgba(36, 28, 10, 0.07);
+}
+
+.operator-button {
+  border: 1px solid rgb(252 211 77);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fff8df, #f2d98c);
+  color: rgb(28 25 23);
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  transition: filter 180ms ease;
+}
+
+.operator-button:hover {
+  filter: brightness(1.05);
+}
