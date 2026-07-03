@@ -90,25 +90,48 @@ export default function GamesPage() {
   const [loading, setLoading] = useState(true);
   const [savingKey, setSavingKey] = useState("");
   const [notice, setNotice] = useState("");
+  const [chickenStats, setChickenStats] = useState(null);
 
   const gameKeys = useMemo(() => Object.keys(gameMeta), []);
 
   useEffect(() => {
+    let mounted = true;
     const loadData = async () => {
       setLoading(true);
       try {
-        const [historyResponse, settingsResponse] = await Promise.all([
+        const [historyResponse, settingsResponse, chickenResponse] = await Promise.all([
           api.get("/admin/games/history"),
-          api.get("/admin/settings")
+          api.get("/admin/settings"),
+          api.get("/admin/games/chicken/monitor").catch(() => ({ data: null }))
         ]);
+        if (!mounted) return;
         setHistory(historyResponse.data || { rounds: [], bets: [] });
         setMaintenance(settingsResponse.data?.maintenanceMode === true);
         setControls(normalizeControls(settingsResponse.data));
+        if (chickenResponse.data) {
+          setChickenStats(chickenResponse.data);
+        }
       } finally {
-        setLoading(false);
+        if (mounted) setLoading(false);
       }
     };
     loadData();
+
+    const intervalId = setInterval(async () => {
+      try {
+        const res = await api.get("/admin/games/chicken/monitor");
+        if (mounted && res.data) {
+          setChickenStats(res.data);
+        }
+      } catch (err) {
+        // ignore interval errors
+      }
+    }, 3000);
+
+    return () => {
+      mounted = false;
+      clearInterval(intervalId);
+    };
   }, []);
 
   const patchControl = (gameKey, patch) => {
@@ -256,6 +279,60 @@ export default function GamesPage() {
             </section>
           );
         })}
+      </div>
+
+      <div className="mt-6">
+        <section className="panel p-5 bg-gradient-to-br from-amber-400/5 to-red-500/5">
+          <div className="flex items-center justify-between mb-4">
+            <div className="text-lg font-semibold text-amber-200">Chicken Road Live Monitor</div>
+            <div className="flex items-center gap-2">
+              <span className="relative flex h-3 w-3">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-amber-500"></span>
+              </span>
+              <span className="text-sm text-amber-200/60">Live Updates</span>
+            </div>
+          </div>
+          
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="rounded-xl bg-black/20 p-4 border border-white/5">
+              <div className="text-sm text-white/50 mb-1">Active Sessions</div>
+              <div className="text-2xl font-bold">{chickenStats?.activeSessions || 0}</div>
+            </div>
+            <div className="rounded-xl bg-black/20 p-4 border border-white/5">
+              <div className="text-sm text-white/50 mb-1">Total Wagered</div>
+              <div className="text-2xl font-bold">{chickenStats?.stats?.totalWagered || 0}</div>
+            </div>
+            <div className="rounded-xl bg-black/20 p-4 border border-white/5">
+              <div className="text-sm text-white/50 mb-1">Total Payouts</div>
+              <div className="text-2xl font-bold">{chickenStats?.stats?.totalPaidOut || 0}</div>
+            </div>
+            <div className="rounded-xl bg-black/20 p-4 border border-white/5">
+              <div className="text-sm text-white/50 mb-1">House Edge</div>
+              <div className="text-2xl font-bold text-nexus-gold">{chickenStats?.stats?.houseEdge || 0}%</div>
+            </div>
+          </div>
+
+          <div className="mt-6">
+            <div className="text-sm font-medium mb-3 text-white/70">Recent Outcomes</div>
+            <div className="space-y-2">
+              {chickenStats?.recentOutcomes?.length > 0 ? (
+                chickenStats.recentOutcomes.map((o, i) => (
+                  <div key={i} className="flex justify-between items-center text-sm p-2 rounded bg-black/10 border border-white/5">
+                    <span className="text-white/60 w-1/4 truncate">{o.user}</span>
+                    <span className="text-white/40 text-xs w-1/4 text-center">Lane {o.laneReached}</span>
+                    <span className="text-white/40 text-xs w-1/4 text-center">{o.difficulty}</span>
+                    <span className={`w-1/4 text-right font-medium ${o.outcomeType === 'cashout' ? 'text-emerald-400' : 'text-red-400'}`}>
+                      {o.outcomeType === 'cashout' ? `+${o.payoutAmount}` : `-${o.wagerAmount}`}
+                    </span>
+                  </div>
+                ))
+              ) : (
+                <div className="text-sm text-white/40">No recent outcomes</div>
+              )}
+            </div>
+          </div>
+        </section>
       </div>
 
       <div className="mt-6 grid gap-6 xl:grid-cols-2">

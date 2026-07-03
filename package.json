@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/validate-cloudflare-env.mjs && vite build",
     "build:cloudflare": "node scripts/validate-cloudflare-env.mjs && vite build",
     "preview": "vite preview",
     "deploy:cloudflare": "npm run build:cloudflare && npx wrangler pages deploy dist --project-name nexus-admin"
@@ -24,6 +24,6 @@
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.47",
     "tailwindcss": "^3.4.13",
-    "vite": "^5.4.8"
+    "vite": "^8.1.0"
   }
 }

@@ -10,6 +10,7 @@ const DashboardPage = lazy(() => import("./pages/DashboardPage"));
 const GamesPage = lazy(() => import("./pages/GamesPage"));
 const LoginPage = lazy(() => import("./pages/LoginPage"));
 const NotificationsPage = lazy(() => import("./pages/NotificationsPage"));
+const PromoCodesPage = lazy(() => import("./pages/PromoCodesPage"));
 const OperatorAnalyticsPage = lazy(() => import("./pages/OperatorAnalyticsPage"));
 const OperatorColorXPage = lazy(() => import("./pages/OperatorColorXPage"));
 const OperatorOverviewPage = lazy(() => import("./pages/OperatorOverviewPage"));
@@ -44,6 +45,7 @@ export default function App() {
             <Route path="/wallet" element={<WalletOpsPage />} />
             <Route path="/games" element={<GamesPage />} />
             <Route path="/banners" element={<BannersPage />} />
+            <Route path="/promo-codes" element={<PromoCodesPage />} />
             <Route path="/notifications" element={<NotificationsPage />} />
             <Route path="/support" element={<SupportPage />} />
             <Route path="/settings" element={<SettingsPage />} />

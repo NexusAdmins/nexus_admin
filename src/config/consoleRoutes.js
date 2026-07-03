@@ -22,6 +22,7 @@ export const controlRoutes = [
   { to: "/wallet", label: "Wallet Ops" },
   { to: "/games", label: "Games" },
   { to: "/banners", label: "Banners" },
+  { to: "/promo-codes", label: "Promo Codes" },
   { to: "/notifications", label: "Notifications" },
   { to: "/support", label: "Support" },
   { to: "/settings", label: "Settings" }
